@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Order from local food shops and get it delivered. Pay cash on delivery.">
+    <meta name="theme-color" content="#168653">
+    <title>QuettaByteFood | Food delivered to you</title>
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/app.css">
+    <link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body class="landing">
+<nav class="l-nav" aria-label="Main">
+    <div class="l-nav-inner">
+        <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">Q</span>QuettaByte<span class="brand-accent">Food</span></a>
+        <button class="l-menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
+        <div class="l-links" id="links">
+            <a href="#categories">What you can order</a>
+            <a href="#how">How it works</a>
+            <a href="#everyone">For shops &amp; drivers</a>
+        </div>
+        <div class="l-actions">
+            <a class="btn btn-ghost" href="login">Sign in</a>
+            <a class="btn" href="register">Sign up</a>
+        </div>
+    </div>
+</nav>
+
+<header class="l-hero">
+    <div class="l-wrap l-hero-grid">
+        <div>
+            <span class="eyebrow">GOOD FOOD. EASY ORDERING.</span>
+            <h1>Your favourite food, <span>delivered fresh.</span></h1>
+            <p class="lead">Find local food shops, build your order in a few taps and follow it to your door. Pay in cash when it arrives.</p>
+            <div class="row">
+                <a class="btn" href="register">Start ordering &rarr;</a>
+                <a class="btn btn-outline" href="#how">How it works</a>
+            </div>
+        </div>
+        <div class="l-visual" aria-hidden="true">
+            <div class="l-plate">&#127828;</div>
+            <div class="l-chip a">&#127859; Fresh from local shops</div>
+            <div class="l-chip b">&#128666; Live order tracking</div>
+        </div>
+    </div>
+</header>
+
+<section class="l-section" id="categories">
+    <div class="l-wrap">
+        <div class="l-head"><h2>Something for every craving</h2><p>Burgers, pizza, hearty meals and snacks from shops near you.</p></div>
+        <div class="l-cats">
+            <div class="card l-cat"><div class="e">&#127828;</div><h3>Burgers</h3><p class="muted small">Classic and tasty</p></div>
+            <div class="card l-cat"><div class="e">&#127829;</div><h3>Pizza</h3><p class="muted small">Made for sharing</p></div>
+            <div class="card l-cat"><div class="e">&#127836;</div><h3>Meals</h3><p class="muted small">Everyday favourites</p></div>
+            <div class="card l-cat"><div class="e">&#127839;</div><h3>Snacks</h3><p class="muted small">Small bites, big flavour</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="l-section alt" id="how">
+    <div class="l-wrap">
+        <div class="l-head"><h2>How it works</h2><p>Three steps from hungry to happy.</p></div>
+        <div class="l-steps">
+            <div class="card l-step"><div class="n">1</div><h3>Create an account</h3><p class="muted">Sign up for free and save your delivery address.</p></div>
+            <div class="card l-step"><div class="n">2</div><h3>Choose your food</h3><p class="muted">Browse open shops, pick your meal and add it to your cart.</p></div>
+            <div class="card l-step"><div class="n">3</div><h3>Get it delivered</h3><p class="muted">Follow your order from the kitchen to your door and pay the driver in cash.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="l-section" id="everyone">
+    <div class="l-wrap">
+        <div class="l-head"><h2>One platform for everyone</h2><p>Customers, shops and drivers all work from the same place.</p></div>
+        <div class="l-roles">
+            <div class="card"><h3>&#127869; Customers</h3><p class="muted">Order from local shops, track every step and cancel while the shop has not accepted yet.</p></div>
+            <div class="card"><h3>&#127978; Shops</h3><p class="muted">Accept orders, manage your menu and stock, and tell drivers where to collect.</p></div>
+            <div class="card"><h3>&#128666; Drivers</h3><p class="muted">Claim deliveries, see the route on a map and mark orders delivered.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="l-wrap" style="padding-bottom:72px">
+    <div class="l-cta">
+        <h2>Ready for your next meal?</h2>
+        <p>Create your free account and place your first order in minutes.</p>
+        <a class="btn" href="register">Get started &rarr;</a>
+    </div>
+</section>
+
+<footer class="l-footer">
+    <div class="l-wrap l-footer-in">
+        <div>&copy; 2026 QuettaByteFood. All rights reserved.</div>
+        <div class="row"><a href="login">Sign in</a><a href="register">Sign up</a></div>
+    </div>
+</footer>
+<script>
+    var btn = document.getElementById("menuBtn"), links = document.getElementById("links");
+    btn.addEventListener("click", function () {
+        var open = links.classList.toggle("open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    links.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () { links.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); });
+    });
+</script>
+</body>
+</html>
