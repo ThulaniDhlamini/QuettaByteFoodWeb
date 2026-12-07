@@ -1,0 +1,33 @@
+-- OPTIONAL demo data for a NEW database (run after 01_schema.sql).
+-- All four demo accounts use the password:  ChangeMe-2026!
+-- Delete these accounts (or change their passwords) before going live.
+-- Addresses are placeholders: edit them to real streets so the driver route map can find them.
+
+INSERT INTO APP.USERS (FULL_NAME, EMAIL, PHONE, PASSWORD_HASH, ROLE) VALUES ('Admin User', 'admin@quettabyte.test', NULL, '210000:PWEDDXp6Ng9uPKqlGIp/FQ==:IrjNdoauDd2ztrLPXVyMl/po0QyVBUMd5VN5Rq2J7r8=', 'ADMIN');
+INSERT INTO APP.USERS (FULL_NAME, EMAIL, PHONE, PASSWORD_HASH, ROLE) VALUES ('Demo Shop Owner', 'owner@quettabyte.test', NULL, '210000:GlppCxqogYK0hym8d3XQJw==:YLk1+AUEHqCNCTwHk/yA3YDDAJeY8dI5X2MqSyAgsDE=', 'SHOP_OWNER');
+INSERT INTO APP.USERS (FULL_NAME, EMAIL, PHONE, PASSWORD_HASH, ROLE) VALUES ('Demo Driver', 'driver@quettabyte.test', NULL, '210000:7NV3pLPwx8zmi7zkcTEvAA==:XEl3PFNNc9SRSQMlp/WNkxXRugfM+Z01ptjJuooiykU=', 'DRIVER');
+INSERT INTO APP.USERS (FULL_NAME, EMAIL, PHONE, PASSWORD_HASH, ROLE) VALUES ('Demo Customer', 'customer@quettabyte.test', NULL, '210000:81qzyQonWhgCbbvcavTc7w==:PhZz/pf/z0KVsGGB1yz2xD6tKgdeYzZGGHJWn9na3zA=', 'CUSTOMER');
+
+INSERT INTO APP.CATEGORIES (CATEGORY_NAME) VALUES ('Burgers');
+INSERT INTO APP.CATEGORIES (CATEGORY_NAME) VALUES ('Pizza');
+INSERT INTO APP.CATEGORIES (CATEGORY_NAME) VALUES ('Meals');
+INSERT INTO APP.CATEGORIES (CATEGORY_NAME) VALUES ('Snacks');
+INSERT INTO APP.CATEGORIES (CATEGORY_NAME) VALUES ('Drinks');
+
+-- One approved, open shop owned by the demo shop owner.
+INSERT INTO APP.SHOPS (SHOP_NAME, DESCRIPTION, STREET_ADDRESS, SUBURB, CITY, IS_OPEN, APPROVAL_STATUS, SHOP_OWNER_ID)
+SELECT 'Demo Kitchen', 'Burgers, pizza and hearty meals made to order.', '1 Church Street', 'Pretoria Central', 'Pretoria', TRUE, 'APPROVED', USER_ID
+FROM APP.USERS WHERE EMAIL = 'owner@quettabyte.test';
+
+INSERT INTO APP.PRODUCTS (SHOP_ID, CATEGORY_ID, PRODUCT_NAME, DESCRIPTION, PRICE, STOCK_QUANTITY, IS_AVAILABLE)
+SELECT S.SHOP_ID, C.CATEGORY_ID, 'Classic Burger', 'Beef patty, cheese, lettuce and tomato.', 65.00, 40, TRUE
+FROM APP.SHOPS S, APP.CATEGORIES C WHERE S.SHOP_NAME = 'Demo Kitchen' AND C.CATEGORY_NAME = 'Burgers';
+INSERT INTO APP.PRODUCTS (SHOP_ID, CATEGORY_ID, PRODUCT_NAME, DESCRIPTION, PRICE, STOCK_QUANTITY, IS_AVAILABLE)
+SELECT S.SHOP_ID, C.CATEGORY_ID, 'Margherita Pizza', 'Tomato, mozzarella and basil.', 95.00, 25, TRUE
+FROM APP.SHOPS S, APP.CATEGORIES C WHERE S.SHOP_NAME = 'Demo Kitchen' AND C.CATEGORY_NAME = 'Pizza';
+INSERT INTO APP.PRODUCTS (SHOP_ID, CATEGORY_ID, PRODUCT_NAME, DESCRIPTION, PRICE, STOCK_QUANTITY, IS_AVAILABLE)
+SELECT S.SHOP_ID, C.CATEGORY_ID, 'Rice and Curry', 'Fragrant rice with a mild chicken curry.', 80.00, 30, TRUE
+FROM APP.SHOPS S, APP.CATEGORIES C WHERE S.SHOP_NAME = 'Demo Kitchen' AND C.CATEGORY_NAME = 'Meals';
+INSERT INTO APP.PRODUCTS (SHOP_ID, CATEGORY_ID, PRODUCT_NAME, DESCRIPTION, PRICE, STOCK_QUANTITY, IS_AVAILABLE)
+SELECT S.SHOP_ID, C.CATEGORY_ID, 'Hot Chips', 'Crispy, salted and shareable.', 30.00, 60, TRUE
+FROM APP.SHOPS S, APP.CATEGORIES C WHERE S.SHOP_NAME = 'Demo Kitchen' AND C.CATEGORY_NAME = 'Snacks';
